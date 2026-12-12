@@ -333,8 +333,12 @@ function rebuildDeck() {
   const picker = new StratifiedPicker(buildDeck(chosen));
   session = new PracticeSession(picker);
   const odds = picker.odds;
+  // Rollspel has no colours at all; its terms only ride with yellow.
+  const uncoloured = !(counts.green || counts.yellow || counts.red);
   const detail =
-    colourFilter === "all"
+    colourFilter === "all" && uncoloured
+      ? "utan färg"
+      : colourFilter === "all"
       ? ["green", "yellow", "red"]
           .filter((s) => s in odds)
           // Non-breaking spaces keep "rött 10 %" from splitting across lines.
